@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "b = 2 在论域中，b = 0、1 的蕴含前件为假。",
+      "clause": "base-domain",
+      "conclusion": "目标覆盖所有合法进制，含表 1 范围之外的任意整数进制。",
+      "definitions": "每个大于等于 2 的整数恰对应一个满足 2 ≤ b 的自然数。论文中进制为大于 1 的整数。",
+      "dependencies": "用自然数次序限制进制，Nat.digits 的标准进位解释适用于 b ≥ 2。",
+      "hypotheses": "唯一关于 b 的条件是 2 ≤ b。表格的范围、b−1 的因子结构和计算资源都属于论文中各自结果的语境。",
+      "nonvacuity": "b = 2、10、24 均满足进制条件，并且每个都存在值为 1 的根。",
+      "quantifiers": "最外层 ∀ b 对每个自然数单独断言蕴含式。固定 b 后才量化序列和索引，同一个 b 用于每次取数位。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 4 行。论域来自 Peet 等第 2 节和猜想 7.1。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 0 必须等于 1。十进制从 19 出发可以不断乘 10，因为每项数位和恒为 10。这条路径的初值在猜想题域之外。",
+      "clause": "root-at-one",
+      "conclusion": "目标所排除的每个见证都必须以 1 为首项，恰好生成原文的根树 T_b(1) 上的路径。",
+      "definitions": "索引 0 是初始项。Lean 的 `a 0 = 1` 就是原文的 a₀ = 1。",
+      "dependencies": "用函数取值和自然数的等式表达初值。相邻步规则只在给定根之后用于说明可达节点。",
+      "hypotheses": "原题固定初值为 1。论文另有十进制下改变初值的研究。",
+      "nonvacuity": "十进制中的 1 → 2 → 18 是一个以指定根开始的合法前缀。",
+      "quantifiers": "否定内的见证 a 是一条定义在每个自然数索引上的序列，根条件与后续逐步条件同时成立。",
+      "scope_and_credit": "逐字证据为 README 第 11 行、Target 第 5–6 行。原猜想的根条件见论文第 11 页，同页表 2 给出初值改变的背景。https://arxiv.org/pdf/2612.12178v1#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "索引 0 处值为 1。若试图首次到达 0，前一正项与 m ≥ 2 的乘积仍为正，产生矛盾。",
+      "clause": "positive-terms",
+      "conclusion": "a (k+1) = a k · m > 0。并且 a (k+1) ≥ 2a k > a k，所以全程保持正数且严格递增。",
+      "definitions": "Lean 的 Nat 容纳零。有根的乘法递推把合法见证的取值限制到正自然数。",
+      "dependencies": "依赖自然数归纳、正数相乘仍为正，以及乘以至少 2 的严格增长性。",
+      "hypotheses": "a 0 = 1 给出归纳基。若 a k > 0，见证 m ≥ 2 便保证 m > 0。",
+      "nonvacuity": "首步合法例 1 → 2 的首尾均为正。对任意更长合法前缀，相同归纳给出每个位置的正性。",
+      "quantifiers": "对同一个 a 的每个自然数索引作归纳，证明 0 < a k。",
+      "scope_and_credit": "逐字证据为 README 第 19 行、Target 第 6–8 行。正整数位数由论文第 2 节定义，乘数条件见引理 3.3。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 要求从根出发的步。停在某个索引的有限前缀只满足该索引之前的相邻条件。",
+      "clause": "all-adjacent-steps",
+      "conclusion": "每个相邻位置都恰有原文的合法步要求。乘数的逐步量化容纳原文允许的任意合法选择。",
+      "definitions": "一步连接 a k 与 a (k + 1)，即每对相邻索引。存在量词后要求三个条件同时成立。",
+      "dependencies": "依赖对自然数后继索引的解释，以及引理 3.3 将每条合法边转换为乘数存在式。",
+      "hypotheses": "首项条件与每步存在条件同处于被否定的序列存在式内。同一个进制用于全部步骤。",
+      "nonvacuity": "十进制前缀 1 → 2 → 18 的两步分别用 m = 2 和 m = 9，体现 ∀ k 之后的 ∃ m。",
+      "quantifiers": "给定 b 与候选 a 后，对每个 k ≥ 0 各有一个 m。m 可以依赖于 k。给定相邻项后，它由后项的数位和唯一确定。",
+      "scope_and_credit": "逐字证据为 README 第 11 行、Target 第 7 行。逐步条件来自论文第 2 节和引理 3.3。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 n = b^j，数位和为 1，不能满足 m ≥ 2。零由正性归纳排除。",
+      "clause": "digit-sum",
+      "conclusion": "目标把见证 m 与后项本身的数位和相等，得到原文商所用的正除数。",
+      "definitions": "Nat.digits b n 给出 b 进制数位列表。列表的次序不影响求和，故其 sum 等于原文的 σ_b(n)。",
+      "dependencies": "用 Mathlib 的 Nat.digits 表示唯一的标准进位展开，用 List.sum 对各位求和。",
+      "hypotheses": "b ≥ 2，并由根和递推得到 n > 0。标准表示有一个非零最高位，因此 σ_b(n) ≥ 1。",
+      "nonvacuity": "十进制 18 的数位和为 1 + 8 = 9。这个数位和使 2 → 18 合法。",
+      "quantifiers": "任意合法 b 和正整数后项 n 决定一个数位和。给定 n 后，该等式能满足的 m 唯一。",
+      "scope_and_credit": "逐字证据为 README 第 5 行、Target 第 8 行。定义及乘数对应见论文第 2 节及引理 3.3。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "十进制 19 的数位和为 10。截断商 19 除以 10 得 1，余数为 9，因而从 1 出发的这一步不合法。",
+      "clause": "divisibility",
+      "conclusion": "目标的 n = am 直接以 a 见证 m ∣ n。反向的整除和精确商合在一起恢复 n = aσ_b(n)。",
+      "definitions": "写 a = a_k、n = a_{k+1}、s = σ_b(n)。条件 s ∣ n 表示存在自然数 q 使 n = qs。",
+      "dependencies": "乘积等式对应自然数整除的存在定义。整除保证余数为零，数位和为正允许约去除数。",
+      "hypotheses": "目标给出 n = am 和 s = m。反向由原文整除给出乘法等式，把精确商要求代入即可取 q = a。",
+      "nonvacuity": "十进制 18 的数位和为 9，且 18 = 2 · 9，提供真实的整除见证。",
+      "quantifiers": "在任意给定 k 下使用同一个存在见证 m 来满足乘积和数位和两项。",
+      "scope_and_credit": "逐字证据为 README 第 7 行、Target 第 8 行。整除及其乘数写法由论文第 2 节和引理 3.3 给出。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在十进制中，9 整除 18，但商为 2，所以后项 18 只能接在 2 之后。",
+      "clause": "exact-quotient",
+      "conclusion": "从 n = am 和 s = m 得 n/s = a。给定原文的整除与商等式，则由 n = (n/s)s 得 n = as，恢复目标的乘积子句。",
+      "definitions": "n 除以 s 的精确商是 a，当且仅当 s > 0 且 n = as。这里 s > 0 来自正整数数位和，目标中更有 s ≥ 2。",
+      "dependencies": "依赖正除数下的精确乘除消去，以及整除时商乘除数还原被除数。",
+      "hypotheses": "原文把该商与整除条件同时使用，因此余数为零。反向用 m ≥ 2 允许对 m 进行乘除消去。",
+      "nonvacuity": "十进制的 2 → 18 满足精确商 18/9 = 2，且与上一步的乘数可不同。",
+      "quantifiers": "任意步的商必须等于当前父项 a k，且除数是该步后项的同一个数位和。",
+      "scope_and_credit": "逐字证据为 README 第 8 行、Target 第 8 行。第 2 节把精确商定义为父项，引理 3.3 展开这个等式。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在任意允许的进制，1 的数位和为 1，故若允许 m = 1 就会留下 1 → 1 这条不动步。目标允许最小的 m = 2。",
+      "clause": "distinct-successor",
+      "conclusion": "目标既排除了不动步，也保留了原文容许的每个相邻项不同的精确商步。",
+      "definitions": "合法商边有 n = am 和 m = σ_b(n) ≥ 1。由于 a > 0，n ≠ a 等价于 m ≠ 1，即 m ≥ 2。",
+      "dependencies": "依赖正父项的乘法严格单调性及正整数中 m ≠ 1 推出 m ≥ 2。",
+      "hypotheses": "原文方向由 n > 0 得 m > 0，再由 a > 0 与 n ≠ a 排除 m = 1。目标方向由 a ≥ 1 和 m ≥ 2 得 n ≥ 2a > a。",
+      "nonvacuity": "b = 3 时 2 是一位数且数位和为 2，1 → 2 实现乘数下界。",
+      "quantifiers": "在每对正整数父项和后项上施加相邻项不同的条件。",
+      "scope_and_credit": "逐字证据为 README 第 9 行、Target 第 8 行。Peet 等在第 2 节明确区分相邻项，在引理 3.3 采用下界 2。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 2 根处即停。二十四进制的深度 27 有端点，深度 28 为空。超过 27 步的合法有限路径在该进制也会给出一个不存在的 28 步前缀。",
+      "clause": "no-infinite-sequence",
+      "conclusion": "两个方向给出原文与 Lean 见证的等价，取否定后即每条序列都终止。论文用有限分支性和 König 引理把同一个结论等价地表成根树有限。上游 result 的最后一项只实例化 b = 24。",
+      "definitions": "自然数上的全函数与自然数索引的无限序列逐项对应。根加全体相邻边等价于从 T_b(1) 的根出发的无限路径。",
+      "dependencies": "依赖正性归纳和逐边等价。树有限性的解读使用论文引理 3.4 和 3.6。固定二十四进制定理用 ReachableIn 逐步积累，并在 a 28 处与空前沿矛盾。",
+      "hypotheses": "对任意固定 b，原文无限路径的每步可用该后项的数位和选出 m。反向由根与乘法归纳推出正性，再逐步恢复原文的三项条件。",
+      "nonvacuity": "任意 b ≥ 3 都有首步 1 → 2。二十四进制可达深度 27 的见证说明审查的终止结论容许很长的合法前缀。",
+      "quantifiers": "对每个 b ≥ 2，否定存在一条具有指定根并在所有索引处合法的函数。经典逻辑下，否证提供某个允许的 b 和一条符合全部条件的无限序列。",
+      "scope_and_credit": "逐字证据为 README 第 11 行、Target 第 5–8 行。全进制命题归于论文五位作者，二十四进制最优界和终止性归于 Trureturing。https://arxiv.org/pdf/2612.12178v1#page=3 https://arxiv.org/pdf/2612.12178v1#page=4 https://arxiv.org/pdf/2612.12178v1#page=11 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L514-L528",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c510e0d10eb6fa490d401d1dd6da19bf8b97dd75307c2853d8acbcfa11bb3a03",
+  "repository": "lean4human/L4H-20261214-230610-2448-HarshadSequencesFromOneTerminateInEveryBase",
+  "reviewer_operation": "site-review-w2ViWxlfvtsWLcbO6CuUuJMG3VYV4knF89F2I4Oc9ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-230610-2448-HarshadSequencesFromOneTerminateInEveryBase 对应管理记录 6b2076622b3d673d08892448。管理登记和固定审查回执均为 HTTP 200，审查上下文与回执正文完全相等，坐标为修订 1、源提交 c810deee5f0098146dcf13e5c721dd5721c4cab1、状态 awaiting_review。README 第 1、5–11、15、19 行的标题、题面、出处和假设与管理登记、预览及 intake 请求逐字相符。登记和 intake 的 leanStatement 与冻结 Target.lean 逐字节相同，含末尾换行。重算 Target 的 SHA-256 与审查上下文相同。登记和 intake 的中文题文与来源一致，登记另带英中文的数论学科标签。\n\n原始 PDF 的 SHA-256 为 98f6481e07b6cfca92f77ff38b493d4fe2712da800621f31161c8b5778b0bb51，与 identity.json 一致。首页作者依次为 Benjamin Peet、Melanie Peña、Ian Rivera、Sean Rivera、Nolan Wegeleben，与管理登记的 authors、original-conjecture 引用及 README 一致。论文题名写作 On termination of digit-sum quotient sequences for varying a₀ and base b。登记以 starting values and bases 表述这两个变量，arXiv 版本与定位相符。第 11 页即印刷第 11 页，第 7 节猜想 7.1 的完整一句是 “For any base b, every Harshad sequence with a₀ = 1 terminates.” 第 2 页第 2 节定义 b > 1、正整数数位和、整除、精确商与相邻项不同。第 3 页引理 3.3 给出乘数固定点，第 3–4 页引理 3.4 和 3.6 解释有限分支树与终止的关系。这些定位涵盖了冻结命题的全部论域、假设和结论。https://arxiv.org/pdf/2612.12178v1#page=1 https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3 https://arxiv.org/pdf/2612.12178v1#page=4 https://arxiv.org/pdf/2612.12178v1#page=11\n\n论文第 10 页表 1 对 b = 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 18 给出完整有限结果，对 b = 7, 11, 13, 15, 16, 17 标 open。表 2 固定 b = 10 并改变初值。第 7 节的临界分支过程以随机数位假设为基础，给出启发式证据。冻结登记将原猜想和表 1 有限结果归给论文五位作者，将二十四进制的终止性与最优长度归给 Trureturing。登记保持 open-question，审查结论支持该原题、形式化和归功的对应。https://arxiv.org/pdf/2612.12178v1#page=1 https://arxiv.org/pdf/2612.12178v1#page=10 https://arxiv.org/pdf/2612.12178v1#page=11 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Library/Digit/peet2026harshad.md\n\nidentity.json 中五个上游快照的 SHA-256 和 Git blob 标识均重算一致。固定 Trureturing 提交 d1f19d91799a70de9ae97b2476a2b1c202010dad 中，result 的三项依次为深度 27 可达、所有可达深度至多 27、二十四进制不存在从 1 出发的无限合法序列。证明按正父项下的商规则和乘数规则等价性枚举后继，以 27 层非空、28 层空得到上界，最后取假设的无限序列的前 28 条边导出矛盾。Dossier 和 Blueprint 都把这项证明定位在二十四进制，Golden 快照登记同名 theorem。随附 base-24/Target.lean 的三项和上游定理一致，base-24/Solution.lean 通过深度递推等价与定义展开衔接 result。这个 Solution 的接口对应其随附的二十四进制 Target。此处验证是对固定源码、声明及保存的元数据作静态核对。https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Problems/peet-2026-harshad-base-24.md https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Blueprint/D5/S3/Arith/Digits/HarshadBaseTwentyFour.scribe.cs https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/Golden/Frozen/state/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean.json https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L23-L54 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L381-L395 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L477-L528\n\n指定的 remark3Item2/remark3Item2 样例回执显示 HTTP 200，后续审查状态为 submitted，披露记录 outcome 为 accepted。对样例 request.json 移除 agentDisclosure，将其按键排序后紧凑序列化为 UTF-8，重算 SHA-256 得 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露回执的 requestDigest 相等。本证据采用该已接受请求的三项冻结坐标和 proposal、audit 主体。review_scope 的对应字段、英文与中文 reading 各自的三项纯文本、逐条提案及逐条审计字段与该实例一致。审计使用 supported 和 matches。",
+  "source_digest": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4",
+  "target_id": "proposition"
+}
