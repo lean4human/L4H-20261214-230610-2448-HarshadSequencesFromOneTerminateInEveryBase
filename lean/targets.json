@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bde0a8b68517e8247a91ee5707992f27ed65ab22cdb3d1679a3eb13a43bacb7b",
-      "source": {
-        "revision": "c810deee5f0098146dcf13e5c721dd5721c4cab1",
-        "path": "README.md",
-        "sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4",
-        "authors": [
-          "Benjamin Peet",
-          "Melanie Peña",
-          "Ian Rivera",
-          "Sean Rivera",
-          "Nolan Wegeleben"
-        ],
-        "locator": "Conjecture Seven dot One in Section Seven, page eleven. Section Two gives the sequence definition on page two.",
-        "prior_credit": "Peet, Peña, Ian Rivera, Sean Rivera and Wegeleben posed the conjecture and computed termination for the finite rows in Table One. Trureturing established termination in base twenty-four and determined the sharp length from the same starting value."
-      },
       "reading": {
         "en": {
           "statement": "Let $b$ be an integer base with $b\\ge 2$. For each positive integer $n$, let $\\sigma_b(n)$ be the sum of the digits of $n$ in base $b$. A step from $a_k$ to $a_{k+1}$ is legal when\n$$\n\\sigma_b(a_{k+1})\\mid a_{k+1},\\qquad\n\\frac{a_{k+1}}{\\sigma_b(a_{k+1})}=a_k,\\qquad\na_{k+1}\\ne a_k.\n$$\nProve or disprove that for every such base, every Harshad sequence starting at $a_0=1$ terminates. Equivalently, there is no infinite sequence starting at $1$ whose every step is legal.",
@@ -39,7 +23,47 @@
           "title": "从一出发的哈沙德序列在任意进制下的终止性",
           "value": "该猜想问的是，在任意进制下，数位和整除及精确求商的规则是否迫使所有从一出发的分支终止。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "b = 2 最先纳入。首步从 1 出发时，合法后继恰为 2 到 b−1 的一位数，所以二进制的根无后继。k = 0 必须检查。m = 2 允许，m = 0 和 m = 1 排除。",
+        "correspondence": {
+          "conclusion": "对每个 b ≥ 2，排除从 1 出发且每一步都合法的无限序列。",
+          "correspondence": "Target 第 4 行量化每个自然数进制 b ≥ 2。第 5–7 行在否定内要求同一条序列 a 从 1 出发并覆盖每个相邻索引。第 8 行将商与整除写成乘积与数位和等式，用乘数下界排除不动步。两种写法都保留全部合法序列。",
+          "definitions": "正整数 n 在固定整数进制 b 下的标准数位之和记作 σ_b(n)。一步从 a 到 n 须满足 σ_b(n) 整除 n、精确商为 a、n ≠ a。引理 3.3 将这三项等价地写成 n = am、m = σ_b(n)、m ≥ 2。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+          "hypotheses": "取任意整数 b ≥ 2，整条序列在这个 b 下从 1 出发。假设有一条自然数索引的序列，每一对相邻项都满足同一进制下的合法步条件。",
+          "reviewer": "site-review-w2ViWxlfvtsWLcbO6CuUuJMG3VYV4knF89F2I4Oc9ig",
+          "scope": "本次审查冻结修订 1 对应的猜想 7.1。表 1 提供初值为 1 的有限计算，表 2 在十进制下改变初值。Trureturing 的 result 给出二十四进制下的终止性和锐界，其实施件按固定源码和元数据静态核对。https://arxiv.org/pdf/2612.12178v1#page=10 https://arxiv.org/pdf/2612.12178v1#page=11 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L514-L528",
+          "source_statement": "arXiv:2612.12178v1 第 7 节第 11 页的猜想 7.1 写道 “For any base b, every Harshad sequence with a₀ = 1 terminates.” 第 2 节给出进制和合法边的定义。https://arxiv.org/pdf/2612.12178v1#page=11 https://arxiv.org/pdf/2612.12178v1#page=2"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib，使用自然数的次序与乘法、Nat.digits 和列表求和。原题对应依赖标准数位展开和引理 3.3。论文另用引理 3.4 的有限分支性和引理 3.6 的 König 引理将终止解释为根树有限。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3 https://arxiv.org/pdf/2612.12178v1#page=4",
+        "domains": "b 遍历大于等于 2 的全部整数。a 的索引从 0 起遍历自然数。a 在 Lean 中取自然数值，从 1 出发的乘法递推保证各项都是正整数。m 对每个索引单独取自然数值。",
+        "evidence": {
+          "audit_sha256": "4d4838e27fd583d97c751ea2533a74f81559dc3f6e0b5a18ace4292ffa164ebf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c510e0d10eb6fa490d401d1dd6da19bf8b97dd75307c2853d8acbcfa11bb3a03"
+        },
+        "nonvacuity": "十进制下有合法前缀 1 → 2 → 18，对应乘数 2 和 9。同一条序列可以逐步改变乘数。二十四进制下固定实施件记录了从 1 出发的 27 步路径。",
+        "preparer": "site-publication-c810deee5f0098146dcf13e5c721dd5721c4cab1",
+        "reviewer": "site-review-w2ViWxlfvtsWLcbO6CuUuJMG3VYV4knF89F2I4Oc9ig",
+        "source_sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4",
+        "target_digest": "bde0a8b68517e8247a91ee5707992f27ed65ab22cdb3d1679a3eb13a43bacb7b"
+      },
+      "source": {
+        "authors": [
+          "Benjamin Peet",
+          "Melanie Peña",
+          "Ian Rivera",
+          "Sean Rivera",
+          "Nolan Wegeleben"
+        ],
+        "locator": "Conjecture Seven dot One in Section Seven, page eleven. Section Two gives the sequence definition on page two.",
+        "path": "README.md",
+        "prior_credit": "Peet, Peña, Ian Rivera, Sean Rivera and Wegeleben posed the conjecture and computed termination for the finite rows in Table One. Trureturing established termination in base twenty-four and determined the sharp length from the same starting value.",
+        "revision": "c810deee5f0098146dcf13e5c721dd5721c4cab1",
+        "sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4"
+      },
+      "state": "ready",
+      "target_digest": "bde0a8b68517e8247a91ee5707992f27ed65ab22cdb3d1679a3eb13a43bacb7b"
     }
   }
 }

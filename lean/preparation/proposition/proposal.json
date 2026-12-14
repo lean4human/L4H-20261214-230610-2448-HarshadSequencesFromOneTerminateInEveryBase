@@ -1,0 +1,127 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b$ be an integer base with $b\\ge 2$.",
+      "id": "base-domain",
+      "lean_fragment": "∀ b : Nat, 2 ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every Harshad sequence starting at $a_0=1$ terminates.",
+      "id": "root-at-one",
+      "lean_fragment": "∃ a : Nat → Nat,\n      a 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all terms are positive integers.",
+      "id": "positive-terms",
+      "lean_fragment": "a 0 = 1 ∧\n        ∀ k : Nat, ∃ m : Nat,\n          2 ≤ m ∧ a (k + 1) = a k * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose every step is legal.",
+      "id": "all-adjacent-steps",
+      "lean_fragment": "∀ k : Nat, ∃ m : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\sigma_b(n)$ be the sum of the digits of $n$ in base $b$.",
+      "id": "digit-sum",
+      "lean_fragment": "(Nat.digits b (a (k + 1))).sum = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_b(a_{k+1})\\mid a_{k+1}",
+      "id": "divisibility",
+      "lean_fragment": "a (k + 1) = a k * m ∧ (Nat.digits b (a (k + 1))).sum = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{a_{k+1}}{\\sigma_b(a_{k+1})}=a_k",
+      "id": "exact-quotient",
+      "lean_fragment": "2 ≤ m ∧ a (k + 1) = a k * m ∧ (Nat.digits b (a (k + 1))).sum = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{k+1}\\ne a_k.",
+      "id": "distinct-successor",
+      "lean_fragment": "2 ≤ m ∧ a (k + 1) = a k * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there is no infinite sequence starting at $1$ whose every step is legal.",
+      "id": "no-infinite-sequence",
+      "lean_fragment": "¬ ∃ a : Nat → Nat,\n      a 0 = 1 ∧\n        ∀ k : Nat, ∃ m : Nat,\n          2 ≤ m ∧ a (k + 1) = a k * m ∧ (Nat.digits b (a (k + 1))).sum = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c810deee5f0098146dcf13e5c721dd5721c4cab1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the all-base conjecture as the absence of an infinite sequence from one with a legal step at every index. Its multiplier rule preserves the exact quotient and distinctness conditions. The base twenty-four result gives a longest path of twenty-seven steps, or twenty-eight terms including the starting one.",
+      "credit": "Benjamin Peet, Melanie Peña, Ian Rivera, Sean Rivera and Nolan Wegeleben posed Conjecture 7.1 and computed the finite rows in Table 1 of their 2026 preprint. Trureturing established termination and the sharp path length in base twenty-four.",
+      "motivation": "Dividing an integer by its digit sum determines its predecessor in the sequence. Starting from one, that rule produces trees of very different depths in different bases. The authors' computations and branching model motivate asking whether every branch eventually stops.",
+      "statement": "Let $b$ be an integer base with $b\\ge 2$. For each positive integer $n$, let $\\sigma_b(n)$ be the sum of the digits of $n$ in base $b$. A step from $a_k$ to $a_{k+1}$ is legal when\n$$\n\\sigma_b(a_{k+1})\\mid a_{k+1},\\qquad\n\\frac{a_{k+1}}{\\sigma_b(a_{k+1})}=a_k,\\qquad\na_{k+1}\\ne a_k.\n$$\nProve or disprove that for every such base, every Harshad sequence starting at $a_0=1$ terminates. Equivalently, there is no infinite sequence starting at $1$ whose every step is legal.",
+      "title": "Termination of Harshad sequences starting at one in every base"
+    },
+    "zh": {
+      "contribution": "Lean 命题将任意进制下的猜想写成不存在从一出发且每一步都合法的无限序列。乘数条件保留了精确求商和相邻项不同的要求。二十四进制的结果给出二十七步的最长路径，计入初值共有二十八项。",
+      "credit": "Benjamin Peet、Melanie Peña、Ian Rivera、Sean Rivera 和 Nolan Wegeleben 在二零二六年的预印本中提出猜想七点一，并计算了表一的有限情形。Trureturing 证明了二十四进制下的终止性并确定了最优路径长度。",
+      "motivation": "用一个整数除以它的数位和，就能确定它在序列中的前一项。从一出发，这条规则在不同进制下生成深度差异很大的树。论文作者的计算和分支模型引出了每条分支是否都会终止的问题。",
+      "statement": "设 $b$ 为满足 $b\\ge 2$ 的整数进制。对每个正整数 $n$，用 $\\sigma_b(n)$ 表示 $n$ 的 $b$ 进制数位之和。若\n$$\n\\sigma_b(a_{k+1})\\mid a_{k+1},\\qquad\n\\frac{a_{k+1}}{\\sigma_b(a_{k+1})}=a_k,\\qquad\na_{k+1}\\ne a_k,\n$$\n则称从 $a_k$ 到 $a_{k+1}$ 的一步合法。请证明或否证以下命题。在每一种这样的进制下，所有从 $a_0=1$ 出发的哈沙德序列都会终止。等价地，从 $1$ 出发且每一步都合法的无限序列不存在。",
+      "title": "从一出发的哈沙德序列在任意进制下的终止性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-230610-2448-HarshadSequencesFromOneTerminateInEveryBase",
+  "review_scope": {
+    "boundary_cases": "b = 2 最先纳入。首步从 1 出发时，合法后继恰为 2 到 b−1 的一位数，所以二进制的根无后继。k = 0 必须检查。m = 2 允许，m = 0 和 m = 1 排除。",
+    "correspondence": {
+      "conclusion": "对每个 b ≥ 2，排除从 1 出发且每一步都合法的无限序列。",
+      "correspondence": "Target 第 4 行量化每个自然数进制 b ≥ 2。第 5–7 行在否定内要求同一条序列 a 从 1 出发并覆盖每个相邻索引。第 8 行将商与整除写成乘积与数位和等式，用乘数下界排除不动步。两种写法都保留全部合法序列。",
+      "definitions": "正整数 n 在固定整数进制 b 下的标准数位之和记作 σ_b(n)。一步从 a 到 n 须满足 σ_b(n) 整除 n、精确商为 a、n ≠ a。引理 3.3 将这三项等价地写成 n = am、m = σ_b(n)、m ≥ 2。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3",
+      "hypotheses": "取任意整数 b ≥ 2，整条序列在这个 b 下从 1 出发。假设有一条自然数索引的序列，每一对相邻项都满足同一进制下的合法步条件。",
+      "reviewer": "site-review-w2ViWxlfvtsWLcbO6CuUuJMG3VYV4knF89F2I4Oc9ig",
+      "scope": "本次审查冻结修订 1 对应的猜想 7.1。表 1 提供初值为 1 的有限计算，表 2 在十进制下改变初值。Trureturing 的 result 给出二十四进制下的终止性和锐界，其实施件按固定源码和元数据静态核对。https://arxiv.org/pdf/2612.12178v1#page=10 https://arxiv.org/pdf/2612.12178v1#page=11 https://github.com/the-omega-institute/trureturing/blob/d1f19d91799a70de9ae97b2476a2b1c202010dad/D5/S3/Arith/Digits/HarshadBaseTwentyFour.lean#L514-L528",
+      "source_statement": "arXiv:2612.12178v1 第 7 节第 11 页的猜想 7.1 写道 “For any base b, every Harshad sequence with a₀ = 1 terminates.” 第 2 节给出进制和合法边的定义。https://arxiv.org/pdf/2612.12178v1#page=11 https://arxiv.org/pdf/2612.12178v1#page=2"
+    },
+    "dependencies": "冻结 Target 只导入 Mathlib，使用自然数的次序与乘法、Nat.digits 和列表求和。原题对应依赖标准数位展开和引理 3.3。论文另用引理 3.4 的有限分支性和引理 3.6 的 König 引理将终止解释为根树有限。https://arxiv.org/pdf/2612.12178v1#page=2 https://arxiv.org/pdf/2612.12178v1#page=3 https://arxiv.org/pdf/2612.12178v1#page=4",
+    "domains": "b 遍历大于等于 2 的全部整数。a 的索引从 0 起遍历自然数。a 在 Lean 中取自然数值，从 1 出发的乘法递推保证各项都是正整数。m 对每个索引单独取自然数值。",
+    "nonvacuity": "十进制下有合法前缀 1 → 2 → 18，对应乘数 2 和 9。同一条序列可以逐步改变乘数。二十四进制下固定实施件记录了从 1 出发的 27 步路径。",
+    "preparer": "site-publication-c810deee5f0098146dcf13e5c721dd5721c4cab1",
+    "reviewer": "site-review-w2ViWxlfvtsWLcbO6CuUuJMG3VYV4knF89F2I4Oc9ig",
+    "source_sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4",
+    "target_digest": "bde0a8b68517e8247a91ee5707992f27ed65ab22cdb3d1679a3eb13a43bacb7b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Peet",
+      "Melanie Peña",
+      "Ian Rivera",
+      "Sean Rivera",
+      "Nolan Wegeleben"
+    ],
+    "locator": "Conjecture Seven dot One in Section Seven, page eleven. Section Two gives the sequence definition on page two.",
+    "path": "README.md",
+    "prior_credit": "Peet, Peña, Ian Rivera, Sean Rivera and Wegeleben posed the conjecture and computed termination for the finite rows in Table One. Trureturing established termination in base twenty-four and determined the sharp length from the same starting value.",
+    "revision": "c810deee5f0098146dcf13e5c721dd5721c4cab1",
+    "sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4"
+  },
+  "source_digest": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4",
+  "sources": {
+    "README.md": {
+      "sha256": "bf23e71e43a949a1e0d98db503f40e8f6bd49179ddca48e57951f639336a7ec4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : Nat, 2 ≤ b →\n    ¬ ∃ a : Nat → Nat,\n      a 0 = 1 ∧\n        ∀ k : Nat, ∃ m : Nat,\n          2 ≤ m ∧ a (k + 1) = a k * m ∧ (Nat.digits b (a (k + 1))).sum = m\n",
+    "state": "preparing",
+    "target_digest": "bde0a8b68517e8247a91ee5707992f27ed65ab22cdb3d1679a3eb13a43bacb7b"
+  },
+  "target_id": "proposition"
+}
